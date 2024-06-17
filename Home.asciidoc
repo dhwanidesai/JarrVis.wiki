@@ -1,1 +1,2 @@
 Welcome to the JarrVis wiki!
+Here you will find a description of various case studies show-casing the use of JarrVis. Please follow links in the dashboard on the right to browse the various case studies
