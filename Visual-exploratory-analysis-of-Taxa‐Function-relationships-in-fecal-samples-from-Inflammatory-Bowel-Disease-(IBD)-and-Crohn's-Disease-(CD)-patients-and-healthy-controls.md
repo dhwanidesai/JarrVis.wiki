@@ -48,3 +48,48 @@ Finally, we can use this script to convert the Humann2/Humann3 output into somet
 ```
 python convert_humann3_to_stratified_output_format.py --Humann3OutputFilename selectedIDs-Humann3-output-edited.txt --outfilename selectedID-JarrVis-input.txt
 ```
+
+At this point, we can also select for specific taxa for which we want to display the Taxa-Function relationships. One way to do that would be to use an R script such as the following `Filter-JarrvisFile-by-Taxa.R`:
+
+```
+# Invoke the libraries
+library(dplyr)
+library(stringr)
+
+# Set working directory to where your DB file is
+setwd("</path/to/WorkingDirectory/>")
+
+# Read in the complete DB file
+results_mat <- read.delim2('selectedID-JarrVis-input.txt', 
+                           header = T, sep = "\t", fill = T, as.is = T, stringsAsFactors = F,
+                           na.strings = "NA", blank.lines.skip = T, row.names = NULL
+                          )
+
+# Here you can specify keyword string you want to search and the column you want search in
+selectedMat <- results_mat %>%
+  filter(str_detect(Genus, 
+  regex("Alistipes|Bacteroides|Bifidobacterium|Coprococcus
+        |Faecalibacterium|Subdoligranulum
+        |Escherichia|Eubacterium|Lachnospiraceae
+        |Roseburia|Ruminococcus",ignore_case = T)),
+  )
+
+# Write out the selected subset of rows as a tab-delimited text file
+# This file can be used as input to JarrVis along with a suitable
+# metadata file
+# For more details on JarrVis usage:
+# https://github.com/dhwanidesai/JarrVis
+write.table(selectedMat, file = paste("ibd-selected-samples-selected-Genera","inputForJarrVis","txt", sep = "."), sep = "\t", quote = F, 
+            append = F, na = "missing",
+            row.names = F, eol = "\r\n"
+)
+
+```
+
+You can either run these commands in R or run the script from the terminal like so:
+
+```
+Rscript Filter-JarvisFile-by-Taxa.R
+```
+
+The resulting file (ibd-selected-samples-selected-Genera.inputForJarrVis.txt) can be used for visualizing with JarrVis.
