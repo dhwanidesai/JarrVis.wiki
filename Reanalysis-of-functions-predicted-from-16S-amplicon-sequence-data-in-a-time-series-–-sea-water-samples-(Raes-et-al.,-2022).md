@@ -12,6 +12,7 @@ The stratified file was then converted to an input format for JarrVis using the 
 python scripts/convert_picrust2_to_stratified_output_format.py --PicrustStratContribFilename path_abun_contrib.tsv.gz --Qiime2TaxonomyForASVs BB_timeSeries_qiime2-6Level-taxonomy.txt --outfilename BBTimeSeries_InputForJarrVisComplete.txt --mapMetaCycID2names Y --MetaCycMapfile MetaCyc_Pathways_BB_PICRUSt2_v.2.4.1.csv
 ``` 
 
+# Results
 From this file, we filtered the data to use only the samples for the year 2014 collected at 60m depth and involving the Function **Lipid Biosynthesis** for further analysis. The input file used for JarrVis analysis and the corresponding metadata file can be downloaded [from here](https://figshare.com/account/home#/projects/210250)
 
 The Input file for the 2014 60m samples and the corresponding metadata file were uploaded in the JarrVis app and the resulting plot was interactively modified to sort the samples by month to visualize the monthly changes in the microbes contributing to the **Lipid Biosynthesis** function.
