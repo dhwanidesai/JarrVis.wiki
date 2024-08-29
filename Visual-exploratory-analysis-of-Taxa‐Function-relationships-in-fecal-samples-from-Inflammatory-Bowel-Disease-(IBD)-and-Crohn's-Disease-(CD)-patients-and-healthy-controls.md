@@ -1,6 +1,7 @@
 # Background
 We used stratified taxonomic and functional profiles from the gut microbiome of fecal samples of patients with Crohn’s Disease (CD) or Inflammatory Bowel Disease (IBD) as well as healthy subjects without any disease from (Schirmer et al., 2017). These profiles were output by HUManN2 (Franzosa et al., 2018). We focused on 28 metagenomes from 6 individuals (2 each for IBD, CD and non-IBD) collected at (around) 0, 100, 200 and 300 days. The files related to this analysis can be downloaded from here [figshare].
 
+# Input file preparation
 The first step in the processing of this data is to select the samples that you want to analyze. 
 
 For example, if you have a list of sample IDs that you want to analyze in a text file as follows:
@@ -93,5 +94,9 @@ Rscript Filter-JarvisFile-by-Taxa.R
 ```
 
 The resulting file (ibd-selected-samples-selected-Genera.inputForJarrVis.txt) can be used for visualizing with JarrVis.
+
+# Results
+
+![SankeyPlot-lipidBio-months html-ThioglobusHighlight-edited](https://github.com/dhwanidesai/JarrVis/assets/7442573/4cf35dff-aa56-4a80-9f09-6924109e812e)
 
 Visualization with JarrVis re-captured certain microbial signatures associated with Crohn’s Disease and Ulcerative Colitis, for example, higher relative abundance of B. vulgatus and F. prausnitzii in the 2 disease groups (Supplementary Figure 1). We also observed that the Galacturonate degradation pathway (Galacturocat) was almost solely associated with F. prausnitzii for the CD samples (Schirmer et al., 2017). One interesting observation was the presence of micronutrient Pantothenate and coenzymeA (CoA) biosynthesis related pathways in the genus Alistipes, associated with non-IBD, healthy samples (Supplementary Figure 1). IBD fecal microbiomes have been correlated with reduced dietary intake of Pantothenate, a precursor of CoA, which in turn, is required for the production of beneficial Short Chain Fatty Acids (SCFAs) (Kundra et al., 2021; Weng et al., 2019; lloyd-Price et al.; Franzosa et al., 2019; Santoru et al., 2017; Louis and Flint). The association of Pantothenate related pathways with genus Alistipes suggests a potential role for it in healthy non-IBD samples.
