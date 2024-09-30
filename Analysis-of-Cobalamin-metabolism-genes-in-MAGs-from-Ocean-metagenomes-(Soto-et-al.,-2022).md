@@ -39,8 +39,103 @@ AZCF-Bin_17_1	7.0	0.0	4.0	1.0	2.0	9.0	1.0	0.0	0.0	1.0	0.0	1.0	6.0	1.0	0.0	0.0	0.
 ...
 ...
 ``` 
+
+### Filtering the function table
 From this table, we filtered out only the 38 functions related to Cobalamin metabolism. This was done using the script `SelectAbundances.py` with the following command (assuming the COG IDs for the Cobalamin related functions were stored, one function per line, in a file called `cobalamin-cog-ids-for-grepping.txt`:
 ```
 python SelectAbundances.py --PathAbundancesF COGAnnotation-153Bins-function-table.txt --selectedIdsFile cobalamin-cog-ids-for-grepping.txt --outfilename CobalaminRelatedCOGs-153Bins-function-table.txt
 ```
+
+Next, we prepared a text with the MAG IDs for the top 15 most complete MAGs for each of the three categories (viz. Cobalamin Producers, consumers and remodellers).
+
+```
+ % head Cobalamin-selectedBins.txt 
+AZOS-Bin_101
+BB16-Bin_18
+AZOF-Bin_62_2
+AZOF-Bin_14_4
+BB16-Bin_38_1
+AZCF-Bin_59
+BB16-Bin_52
+BB16-Bin_66
+BB16-Bin_33_2
+AZCF-Bin_60_2
+```
+We grepped the counts for these 45 selected MAGs from the function table generated in the previous step. 
+
+```
+head -1 CobalaminRelatedCOGs-153Bins-function-table.txt > CobalaminRelatedCOGs-45Bins-function-table.txt
+
+grep -f Cobalamin-selectedBins.txt CobalaminRelatedCOGs-153Bins-function-table.txt >> CobalaminRelatedCOGs-45Bins-function-table.txt
+```
+
+### Converting the function counts for MAGs into stratified JarrVis format
+For this we first created a file with the taxonomic labels of the 45 MAGs. This information can be exported from Anvi'O. 
+
+```
+ % head Cobalamin-45Bins-taxa-labels.txt 
+Genome	Kingdom	Phylum	Class	Order	Family	Genus	Species
+AZCF-Bin_114	d__Bacteria	p__Pseudomonadota	c__Gammaproteobacteria	o__Pseudomonadales	f__Alcanivoracaceae	g__Alcanivorax	s__Alcanivorax sp000155615
+AZCF-Bin_115	d__Bacteria	p__Bacteroidota	c__Bacteroidia	o__Flavobacteriales	f__Flavobacteriaceae	g__UBA8316	s__UBA8316 sp002390455
+AZCF-Bin_46_2	d__Bacteria	p__Pseudomonadota	c__Gammaproteobacteria	o__Pseudomonadales	f__Nitrincolaceae	g__ASP10-02a	s__ASP10-02a sp002335115
+AZCF-Bin_59	d__Bacteria	p__Planctomycetota	c__Planctomycetia	o__Pirellulales	f__Pirellulaceae	g__UBA721	s__UBA721 sp002705165
+AZCF-Bin_60_2	d__Bacteria	p__Pseudomonadota	c__Gammaproteobacteria	o__Pseudomonadales	f__Porticoccaceae	g__HTCC2207	s__HTCC2207 sp002457245
+AZCF-Bin_8_1	d__Bacteria	p__Pseudomonadota	c__Alphaproteobacteria	o__MED-G09	f__MED-G09	g__MED-G09	s__MED-G09 sp002704345
+AZCF-Bin_91	d__Bacteria	p__Pseudomonadota	c__Alphaproteobacteria	o__Parvibaculales	f__RS24	g__UBA8337	s__UBA8337 sp900197605
+AZCS-Bin_19_1	d__Bacteria	p__Pseudomonadota	c__Alphaproteobacteria	o__Rhodobacterales	f__Rhodobacteraceae	g__Yoonia	s__Yoonia sp905182645
+AZCS-Bin_19_2	d__Bacteria	p__Pseudomonadota	c__Alphaproteobacteria	o__Rhodobacterales	f__Rhodobacteraceae	g__Ascidiaceihabitans	s__Ascidiaceihabitans sp905182105
+```
+
+Next, we used the following script to convert the filtered function table into a stratified JarrVis output:
+```
+python generate_stratifiedOutput_for_BinData.py --BinFunctionMatrix CobalaminRelatedCOGs-45Bins-function-table.txt --BinTaxaLabels Cobalamin-45Bins-taxa-labels.txt --outFileName CobalaminRelatedCOGs-45bins-stratified-inputForJarrvis.txt
+```
+### Add the COG ID descriptors (gene function names) to the JarrVis input file
+As the last step for preparing the input file for use with JarrVis, we added the function name descriptors for the COG IDs for the Cobalamin related COGs.
+This is a file with the descriptors for each of Cobalamin related COG IDs:
+```
+% head Cobalamin-related-genes_COG-IDs.txt 
+accession	category	description
+COG0368	H	Cobalamin synthase
+COG0620	E	Methionine synthase II (cobalamin-independent)
+COG0646	E	Methionine synthase I (cobalamin-dependent), methyltransferase domain
+COG1120	H	ABC-type cobalamin/Fe3+-siderophores transport system, ATPase component
+COG1270	H	Cobalamin biosynthesis protein CobD/CbiB
+COG1410	E	Methionine synthase I, cobalamin-binding domain
+COG1429	H	Cobalamin biosynthesis protein CobN, Mg-chelatase
+COG1903	H	Cobalamin biosynthesis protein CbiD
+COG1930	P	ABC-type cobalt transport system, periplasmic component
+```
+
+These descriptors were added to the stratified input file (generated in the above step), using the script `add_COG_descriptions_to_JarrvisFormat.py`
+
+```
+python add_COG_descriptions_to_JarrvisFormat.py --jarrvisInputfile CobalaminRelatedCOGs-45bins-stratified-inputForJarrvis.txt --COGdescriptionsFile Cobalamin-related-genes_COG-IDs.txt --outFileName CobalaminRelatedCOGs-45bins-stratified-inputForJarrvis-withDescriptions.txt
+```
+### Generate a metadata file for the selected MAGs
+Lastly, we generated a metadata file for the MAGs incorporating information such as which group it is (viz. cobalamin producers, consumers or remodellers), which co-assembly it was assembled from etc.
+
+```
+ % head 45bins-cobalamin-metadata.txt  
+sample_id	Percent_completion	Percent_redundancy	Group	Region	Region-Group
+BB16-Bin_75_1	93	1	Consumer	BB16	Consumer-BB16
+AZOF-Bin_14_4	96	17	Consumer	AZOF	Consumer-AZOF
+AZCS-Bin_78	93	0	Consumer	AZCS	Consumer-AZCS
+BB16-Bin_18	97	4	Consumer	BB16	Consumer-BB16
+BB16-Bin_66	94	3	Consumer	BB16	Consumer-BB16
+BB16-Bin_33_2	94	3	Consumer	BB16	Consumer-BB16
+AZCS-Bin_88	93	1	Consumer	AZCS	Consumer-AZCS
+AZOS-Bin_101	99	3	Consumer	AZOS	Consumer-AZOS
+AZCF-Bin_115	93	0	Consumer	AZCF	Consumer-AZCF
+```
+
+The stratified input file and this metadata file were then used for visualization in JarrVis
+
+# Results
+We were able to visualize the functions that were characterized the various Cobalamin functional groups (consumers, producers and remodellers) and also the taxonomic categories that contributed to those functions.
+As the figure shows, Consumer MAGs are all major contributors to Outer membrane Cobalamin receptor protein. Producers contribute to Trimethyl: Corrinoid methyltransferase, Cobalamin independent Methionine synthase II, ATP: Corrinoid adenosyltransferase and Cobalamin Biosynthesis protein.
+Cobalamin remodelling potential was mainly present in Phyla such as Pseudomonadota (Alteromonadales, Rhodobacteraceae etc) and included functions such as Cobalamin biosynthesis protein CobT.
+
+![45Bins-Cobalamin-functions-Sankeyplot](https://github.com/user-attachments/assets/4796bd46-2956-471f-8d10-f4b780cb291f)
+
 
