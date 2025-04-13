@@ -1,5 +1,5 @@
 # Background
-We used stratified taxonomic and functional profiles from the gut microbiome of fecal samples of patients with Crohn’s Disease (CD) or Inflammatory Bowel Disease (IBD) as well as healthy subjects without any disease from (Schirmer et al., 2017). These profiles were output by HUManN2 (Franzosa et al., 2018). We focused on 28 metagenomes from 6 individuals (2 each for IBD, CD and non-IBD) collected at (around) 0, 100, 200 and 300 days. The files related to this analysis can be downloaded from here [figshare].
+We used stratified taxonomic and functional profiles from the gut microbiome of fecal samples of patients with Crohn’s Disease (CD) or Inflammatory Bowel Disease (IBD) as well as healthy subjects without any disease from (Schirmer et al., 2017). These profiles were output by HUManN2 (Franzosa et al., 2018). We focused on 28 metagenomes from 6 individuals (2 each for IBD, CD and non-IBD) collected at (around) 0, 100, 200 and 300 days. The files related to this analysis can be [downloaded from this link.](https://figshare.com/articles/dataset/Sample_IDs_selected_for_analysis/28785314)
 
 # Input file preparation
 The first step in the processing of this data is to select the samples that you want to analyze. 
